@@ -179,6 +179,18 @@ pip install -r requirements.txt
 python PDFSuche.py
 ```
 
+### Neue Version veröffentlichen
+
+GitHub baut die EXE selbst und hängt sie an den Release. Dafür die Versionsnummer in
+`pdfsuche/__init__.py` erhöhen, committen und einen passenden Tag pushen:
+
+```bat
+git tag v1.2.0
+git push origin main v1.2.0
+```
+
+Der Download-Link oben zeigt danach automatisch auf die neue Version.
+
 <details>
 <summary><b>Projektaufbau</b></summary>
 
@@ -191,6 +203,7 @@ pdfsuche/theme.py      Farben, Schriften, gezeichnete Bedienelemente
 PDFSuche.ico           Programmsymbol der EXE
 docs/                  Bilder für diese README
 build.bat / build.ps1  Portable EXE bauen
+.github/               Automatischer Windows-Build und Release-Texte
 ```
 
 </details>

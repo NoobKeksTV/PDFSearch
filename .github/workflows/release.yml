@@ -1,0 +1,74 @@
+# Baut PDFSuche.exe unter Windows und veröffentlicht sie als Release.
+#
+# Neue Version veröffentlichen:
+#   1. Versionsnummer in pdfsuche/__init__.py erhöhen
+#   2. optional: Text in .github/release-notes/vX.Y.Z.md schreiben
+#   3. git tag vX.Y.Z  und  git push origin main vX.Y.Z
+#
+# Manuell gestartet (Actions > Release > Run workflow) wird nur gebaut; die EXE
+# liegt dann als Artefakt am Lauf.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tag und Programmversion vergleichen
+        if: github.ref_type == 'tag'
+        run: |
+          $version = python -c "import pdfsuche; print(pdfsuche.__version__)"
+          if ("v$version" -ne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME passt nicht zur Version $version in pdfsuche/__init__.py"
+          }
+
+      - name: EXE bauen
+        run: |
+          ./build.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Build fehlgeschlagen" }
+
+      - name: Prüfen, ob das Programmfenster erscheint
+        run: |
+          Start-Process dist/PDFSuche.exe
+          foreach ($i in 1..60) {
+            Start-Sleep -Seconds 1
+            $window = Get-Process PDFSuche -ErrorAction SilentlyContinue |
+              Where-Object MainWindowTitle -like "PDFSuche *Stichwortsuche*"
+            if ($window) { break }
+          }
+          Get-Process PDFSuche -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $window) { throw "PDFSuche.exe hat kein Fenster geöffnet" }
+          "Fenster nach $i s: $($window.MainWindowTitle)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDFSuche
+          path: dist/PDFSuche.exe
+
+      - name: Release veröffentlichen
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $notes = ".github/release-notes/$tag.md"
+          $text = if (Test-Path $notes) { "--notes-file", $notes } else { "--generate-notes" }
+          gh release create $tag dist/PDFSuche.exe --verify-tag --title "PDFSuche $($tag.TrimStart('v'))" @text
+          if ($LASTEXITCODE -ne 0) { throw "Release konnte nicht angelegt werden" }
