@@ -144,7 +144,7 @@ class CompiledQuery:
         try:
             self.patterns = [re.compile(p, flags) for p in raw_patterns]
         except re.error as exc:
-            raise SearchError(f"Ungueltiger regulaerer Ausdruck: {exc}") from exc
+            raise SearchError(f"Ungültiger regulärer Ausdruck: {exc}") from exc
 
     def find(self, text: str) -> List[Tuple[int, int]]:
         spans: List[Tuple[int, int]] = []
@@ -169,7 +169,7 @@ def _read_text_file(path: str) -> str:
     with open(path, "rb") as handle:
         raw = handle.read()
     if b"\x00" in raw[:8192]:
-        raise SearchError("Binaerdatei uebersprungen")
+        raise SearchError("Binärdatei übersprungen")
     for encoding in ("utf-8-sig", "utf-8", "cp1252"):
         try:
             return raw.decode(encoding)
@@ -206,10 +206,10 @@ def _iter_units(path: str, ext: str, cancel) -> Iterator[Unit]:
         try:
             document = fitz.open(path)
         except Exception as exc:
-            raise SearchError(f"PDF konnte nicht geoeffnet werden: {exc}") from exc
+            raise SearchError(f"PDF konnte nicht geöffnet werden: {exc}") from exc
         with document:
             if document.needs_pass:
-                raise SearchError("PDF ist passwortgeschuetzt")
+                raise SearchError("PDF ist passwortgeschützt")
             for index in range(document.page_count):
                 if cancel is not None and cancel.is_set():
                     return
@@ -297,7 +297,7 @@ def search_file(path: str, query: CompiledQuery, options: SearchOptions,
         size = os.path.getsize(path)
         if size > options.max_file_mb * 1024 * 1024:
             raise SearchError(
-                f"Datei uebersprungen (groesser als {options.max_file_mb:.0f} MB)")
+                f"Datei übersprungen (größer als {options.max_file_mb:.0f} MB)")
         pages = 0
         pages_with_text = 0
         for unit in _iter_units(path, ext, cancel):
