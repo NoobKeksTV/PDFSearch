@@ -1,38 +1,72 @@
+<div align="center">
+
+<img src="docs/logo.png" width="112" alt="Logo von PDFSuche: ein Blatt mit gelb markierter Textzeile">
+
 # PDFSuche
 
-Portable Windows-Software mit Oberfläche: einen Ordner auswählen, ein Stichwort
-eingeben – PDFSuche durchsucht alle Unterordner und listet auf, **in welcher
-Datei auf welcher Seite** (bzw. Zeile/Absatz) das Stichwort vorkommt.
+**Findet ein Stichwort in allen PDFs eines Ordners und zeigt, auf welcher Seite es steht.**
 
+[![Download](https://img.shields.io/badge/Download-PDFSuche.exe-2541b2?style=for-the-badge)](https://github.com/NoobKeksTV/PDFSearch/releases/latest/download/PDFSuche.exe)
 
-## Benutzung
+![Windows 10 und 11](https://img.shields.io/badge/Windows-10%20%7C%2011-556078)
+![Portabel](https://img.shields.io/badge/Installation-nicht%20n%C3%B6tig-556078)
+![Python ab 3.9](https://img.shields.io/badge/Python-ab%203.9-556078)
 
-1. `dist\PDFSuche.exe` starten (keine Installation nötig – läuft auch vom
-   USB-Stick; Einstellungen werden in `pdfsuche_einstellungen.json` neben der
-   EXE gespeichert, sofern der Ort beschreibbar ist).
-2. Ordner wählen, Suchbegriff eingeben, **Suchen** (oder Enter).
-3. Die Ergebnisse sind nach Datei gruppiert. Jede Zeile zeigt den Fundort
-   (Seite/Zeile/Absatz) und die Textstelle; der Suchbegriff steht gelb markiert
-   immer an derselben Stelle. Ein Klick auf eine Zeile zeigt unten alle
-   Fundstellen.
+[Funktionen](#funktionen) | [Loslegen](#loslegen) | [Suchmodi](#suchmodi) | [Selbst bauen](#selbst-bauen) | [Alle Versionen](https://github.com/NoobKeksTV/PDFSearch/releases)
 
-* **Doppelklick** oder Enter öffnet die Datei. Die Schaltflächen unten (und der
-  **Rechtsklick**) bieten außerdem „Seite im Browser öffnen“ (springt direkt
-  zur Trefferseite) und „Im Explorer anzeigen“.
-* **Sortiert nach** ordnet die Dateien nach Name, Unterordner oder Trefferzahl.
-* **Pfeiltasten**, Bild auf/ab, Pos1 und Ende bewegen die Auswahl, **Esc**
-  bricht eine laufende Suche ab.
-* **CSV exportieren…** speichert die Liste (Semikolon-getrennt, öffnet
-  direkt in Excel).
-* **Hinweise** zeigt übersprungene Dateien (z. B. passwortgeschützte PDFs)
-  und PDFs ohne Textebene.
+<img src="docs/screenshot.png" alt="PDFSuche mit Treffern für „Rechnung“, nach Datei gruppiert und gelb markiert">
 
-## Die Suchmodi erklärt
+</div>
 
-Der Modus (Auswahl unter dem Suchbegriff) bestimmt, **wie** die
-Eingabe interpretiert wird.
+## Funktionen
 
-### Wortgruppe (genau) – der Standard
+- **Durchsucht ganze Ordner** samt Unterordnern: PDF, Word (`.docx`) und Textdateien.
+- **Nennt die genaue Stelle:** Seite im PDF, Absatz in Word, Zeile in Textdateien.
+- **Treffer auf einen Blick:** nach Datei gruppiert, der Suchbegriff steht immer an derselben Stelle.
+- **Springt zur Seite:** öffnet das PDF im Browser direkt auf der Trefferseite.
+- **Vier Suchmodi:** genaue Wortgruppe, alle Wörter, eines der Wörter, regulärer Ausdruck.
+- **Findet getrennte Wörter:** „Rech-⏎nung“ am Zeilenende zählt als „Rechnung“.
+- **CSV-Export** für Excel.
+- **Bleibt auf deinem PC:** Die Suche läuft vollständig lokal, es werden keine Dateien hochgeladen.
+
+## Loslegen
+
+1. [**PDFSuche.exe herunterladen**](https://github.com/NoobKeksTV/PDFSearch/releases/latest/download/PDFSuche.exe) und starten, auch direkt vom USB-Stick.
+2. Suchbegriff eingeben und Ordner auswählen.
+3. **Suchen** klicken oder Enter drücken.
+
+> [!NOTE]
+> Die EXE ist nicht signiert. Zeigt Windows beim ersten Start „Der Computer wurde
+> durch Windows geschützt“, geht es über **Weitere Informationen** und
+> **Trotzdem ausführen** weiter.
+
+Die Einstellungen merkt sich das Programm in `pdfsuche_einstellungen.json` neben der EXE.
+
+### Bedienung
+
+| Aktion | So geht es |
+| --- | --- |
+| Alle Fundstellen einer Zeile sehen | Zeile anklicken |
+| Datei öffnen | Doppelklick oder Enter |
+| PDF auf der Trefferseite öffnen | **Seite im Browser öffnen** |
+| Weitere Aktionen, z. B. Pfad kopieren | Rechtsklick |
+| Durch die Treffer gehen | Pfeiltasten, Bild auf/ab, Pos1, Ende |
+| Laufende Suche abbrechen | Esc |
+| Übersprungene Dateien ansehen | **Hinweise** |
+
+## Suchmodi
+
+| Modus | Findet | Beispiel |
+| --- | --- | --- |
+| **Wortgruppe (genau)** | die Wörter genau in dieser Reihenfolge | `kleine Rechnung` |
+| **Alle Wörter (UND)** | Seiten, auf denen alle Wörter stehen | `Rechnung 2024` |
+| **Eines der Wörter (ODER)** | jede Stelle mit einem der Wörter | `Aufzug Fahrstuhl Lift` |
+| **Regulärer Ausdruck** | ein Muster | `\b\d{5}\b` |
+
+<details>
+<summary><b>Alle Modi und Optionen im Detail</b></summary>
+
+### Wortgruppe (genau)
 
 Die Eingabe wird als **zusammenhängende Phrase in genau dieser Reihenfolge**
 gesucht. Ohne die Option „Nur ganze Wörter“ zählen auch Treffer **innerhalb**
@@ -102,45 +136,56 @@ Die ersten drei Häkchen wirken in den Modi Wortgruppe/UND/ODER („Groß-/Klein
 zusätzlich auch bei Regex); die letzten beiden steuern, welche Dateien
 überhaupt eingesammelt werden.
 
-## Unterstützte Dateitypen
+</details>
 
-* **PDF** (`.pdf`) – Fundort ist die Seitennummer
-* **Textdateien** (`.txt`, `.md`, `.csv`, `.log`, `.json`, `.xml`, `.html`, Quellcode u. v. m.) – Fundort ist die Zeilennummer
-* **Word** (`.docx`) – Fundort ist die Absatznummer
-* Weitere Endungen lassen sich im Feld „Weitere Endungen“ ergänzen (werden als Textdateien gelesen)
+## Dateitypen
 
-**Grenze:** Eingescannte PDFs ohne Textebene (reine Bilder) können ohne OCR
-nicht durchsucht werden. Solche Dateien werden erkannt und unter „Hinweise“
-aufgelistet, damit sie nicht unbemerkt durchrutschen.
+| Typ | Endungen | Fundort |
+| --- | --- | --- |
+| PDF | `.pdf` | Seite |
+| Word | `.docx` | Absatz |
+| Text | `.txt`, `.md`, `.csv`, `.log`, `.json`, `.xml`, `.html`, Quellcode u. v. m. | Zeile |
+
+Weitere Endungen lassen sich im Programm ergänzen und werden als Text gelesen.
+
+> [!IMPORTANT]
+> Eingescannte PDFs ohne Textebene bestehen nur aus Bildern und lassen sich ohne
+> OCR nicht durchsuchen. PDFSuche erkennt sie und listet sie unter **Hinweise** auf.
 
 ## Selbst bauen
 
-Voraussetzung: Python 3.9+ mit `pip`.
+Voraussetzung ist Python ab 3.9.
 
 ```bat
+git clone https://github.com/NoobKeksTV/PDFSearch.git
+cd PDFSearch
 build.bat
 ```
 
-(oder `powershell -ExecutionPolicy Bypass -File build.ps1`)
+Danach liegt das Programm in `dist\PDFSuche.exe`. Ohne Build starten:
 
-Das Ergebnis liegt danach in `dist\PDFSuche.exe`. Zum Entwickeln ohne Build:
-`python PDFSuche.py`.
+```bat
+pip install -r requirements.txt
+python PDFSuche.py
+```
 
-## Projektaufbau
+<details>
+<summary><b>Projektaufbau</b></summary>
 
 ```
 PDFSuche.py            Startpunkt (auch PyInstaller-Einstieg)
-pdfsuche/search.py     Suchlogik (GUI-frei: Dateien sammeln, Text extrahieren, Treffer finden)
+pdfsuche/search.py     Suchlogik ohne Oberfläche
 pdfsuche/gui.py        Hauptfenster (Tkinter)
 pdfsuche/results.py    Trefferliste
 pdfsuche/theme.py      Farben, Schriften, gezeichnete Bedienelemente
 PDFSuche.ico           Programmsymbol der EXE
+docs/                  Bilder für diese README
 build.bat / build.ps1  Portable EXE bauen
 ```
 
-Lizenz-Hinweis: Die PDF-Textextraktion nutzt [PyMuPDF](https://pymupdf.readthedocs.io/)
-(AGPL bzw. kommerzielle Lizenz von Artifex – für private/interne Nutzung frei).
+</details>
 
----
+## Lizenz-Hinweis
 
-© Lars Hölker · [github.com/NoobKeksTV/PDFSearch](https://github.com/NoobKeksTV/PDFSearch)
+© Lars Hölker. Die PDF-Textextraktion nutzt [PyMuPDF](https://pymupdf.readthedocs.io/)
+(AGPL oder kommerzielle Lizenz von Artifex).
