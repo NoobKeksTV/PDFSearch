@@ -11,21 +11,25 @@ Datei auf welcher Seite** (bzw. Zeile/Absatz) das Stichwort vorkommt.
    USB-Stick; Einstellungen werden in `pdfsuche_einstellungen.json` neben der
    EXE gespeichert, sofern der Ort beschreibbar ist).
 2. Ordner wählen, Suchbegriff eingeben, **Suchen** (oder Enter).
-3. Die Ergebnisliste zeigt Datei, Fundort (Seite/Zeile/Absatz), Trefferzahl und
-   die Textstelle. Ein Klick auf eine Zeile zeigt unten alle Fundstellen mit
-   markiertem Suchbegriff.
+3. Die Ergebnisse sind nach Datei gruppiert. Jede Zeile zeigt den Fundort
+   (Seite/Zeile/Absatz) und die Textstelle; der Suchbegriff steht gelb markiert
+   immer an derselben Stelle. Ein Klick auf eine Zeile zeigt unten alle
+   Fundstellen.
 
-* **Doppelklick** öffnet die Datei; **Rechtsklick** bietet u. a. „PDF im
-  Browser auf Seite öffnen“ (springt direkt zur Trefferseite) und „Im Explorer
-  anzeigen“.
-* **Als CSV exportieren…** speichert die Liste (Semikolon-getrennt, öffnet
+* **Doppelklick** oder Enter öffnet die Datei. Die Schaltflächen unten (und der
+  **Rechtsklick**) bieten außerdem „Seite im Browser öffnen“ (springt direkt
+  zur Trefferseite) und „Im Explorer anzeigen“.
+* **Sortiert nach** ordnet die Dateien nach Name, Unterordner oder Trefferzahl.
+* **Pfeiltasten**, Bild auf/ab, Pos1 und Ende bewegen die Auswahl, **Esc**
+  bricht eine laufende Suche ab.
+* **CSV exportieren…** speichert die Liste (Semikolon-getrennt, öffnet
   direkt in Excel).
 * **Hinweise** zeigt übersprungene Dateien (z. B. passwortgeschützte PDFs)
   und PDFs ohne Textebene.
 
 ## Die Suchmodi erklärt
 
-Der Modus (Auswahlfeld rechts neben dem Suchbegriff) bestimmt, **wie** die
+Der Modus (Auswahl unter dem Suchbegriff) bestimmt, **wie** die
 Eingabe interpretiert wird.
 
 ### Wortgruppe (genau) – der Standard
@@ -127,7 +131,10 @@ Das Ergebnis liegt danach in `dist\PDFSuche.exe`. Zum Entwickeln ohne Build:
 ```
 PDFSuche.py            Startpunkt (auch PyInstaller-Einstieg)
 pdfsuche/search.py     Suchlogik (GUI-frei: Dateien sammeln, Text extrahieren, Treffer finden)
-pdfsuche/gui.py        Tkinter-Oberfläche
+pdfsuche/gui.py        Hauptfenster (Tkinter)
+pdfsuche/results.py    Trefferliste
+pdfsuche/theme.py      Farben, Schriften, gezeichnete Bedienelemente
+PDFSuche.ico           Programmsymbol der EXE
 build.bat / build.ps1  Portable EXE bauen
 ```
 
