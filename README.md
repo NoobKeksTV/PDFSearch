@@ -29,6 +29,12 @@
 - **CSV-Export** für Excel.
 - **Bleibt auf deinem PC:** Die Suche läuft vollständig lokal, es werden keine Dateien hochgeladen.
 
+## So sieht das aus
+
+<div align="center">
+<img src="docs/demo.gif" alt="Animation: Suchbegriff eintippen, Treffer durchgehen, sortieren und Suchmodus wechseln">
+</div>
+
 ## Loslegen
 
 1. [**PDFSuche.exe herunterladen**](https://github.com/NoobKeksTV/PDFSearch/releases/latest/download/PDFSuche.exe) und starten, auch direkt vom USB-Stick.
@@ -62,6 +68,10 @@ Die Einstellungen merkt sich das Programm in `pdfsuche_einstellungen.json` neben
 | **Alle Wörter (UND)** | Seiten, auf denen alle Wörter stehen | `Rechnung 2024` |
 | **Eines der Wörter (ODER)** | jede Stelle mit einem der Wörter | `Aufzug Fahrstuhl Lift` |
 | **Regulärer Ausdruck** | ein Muster | `\b\d{5}\b` |
+
+<div align="center">
+<img src="docs/suchmodi.png" width="820" alt="Suche nach „Mieter“ oder „Kundennummer“ im Modus „Eines der Wörter“">
+</div>
 
 <details>
 <summary><b>Alle Modi und Optionen im Detail</b></summary>
